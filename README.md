@@ -8,6 +8,8 @@
 
 A **100% client-side, zero-backend Retrieval-Augmented Generation (RAG)** single-page application running entirely inside modern web browsers. All PDF parsing, text chunking, ONNX embedding generation, vector similarity indexing, and WebGPU LLM generation occur locally with zero server-side compute or external API calls.
 
+[![rag-poc live demo](docs/assets/demos/latest/demo.gif)](https://jpeckenpaugh.github.io/rag-poc/)
+
 ## Quick Start
 
 ```bash
