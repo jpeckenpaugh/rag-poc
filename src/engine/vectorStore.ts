@@ -1,4 +1,4 @@
-import { ChunkRecord } from '../types/corpus';
+import type { ChunkRecord } from '../types/corpus';
 
 export interface SearchResult {
   chunk: ChunkRecord;

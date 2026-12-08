@@ -1,0 +1,17 @@
+{
+  "chunking": {
+    "windowSize": 500,
+    "overlap": 100,
+    "minThreshold": 60
+  },
+  "retrieval": {
+    "topK": 5
+  },
+  "models": {
+    "embedding": "Xenova/all-MiniLM-L6-v2",
+    "llm": "Llama-3.2-1B-Instruct-q4f16_1-MLC"
+  },
+  "server": {
+    "port": 5173
+  }
+}
