@@ -1,45 +1,95 @@
-[![Livive](docs/assets/livive-banner.png)](https://www.livive.net/)
+<p align="center">
+  <a href="https://www.livive.net/">
+    <img src="docs/assets/livive-banner.png" alt="Livive — interactive portfolio of games, AI/ML, vision, language, and dev tools" width="100%">
+  </a>
+</p>
 
-# Client-Only In-Memory Browser RAG Proof-of-Concept
+# rag-poc
+
+A 100% client-side Retrieval-Augmented Generation workbench that parses PDFs,
+builds an in-memory vector index, and streams cited answers with WebGPU — no
+backend, no API keys, and no data leaves the device.
 
 [![CI](https://github.com/jpeckenpaugh/rag-poc/actions/workflows/ci.yml/badge.svg)](https://github.com/jpeckenpaugh/rag-poc/actions/workflows/ci.yml)
-[![Deploy to GitHub Pages](https://github.com/jpeckenpaugh/rag-poc/actions/workflows/deploy-01.yml/badge.svg)](https://github.com/jpeckenpaugh/rag-poc/actions/workflows/deploy-01.yml)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb)](https://jpeckenpaugh.github.io/rag-poc/)
+[![Pages](https://github.com/jpeckenpaugh/rag-poc/actions/workflows/deploy-01.yml/badge.svg)](https://rag.livive.net/)
 
-A **100% client-side, zero-backend Retrieval-Augmented Generation (RAG)** single-page application running entirely inside modern web browsers. All PDF parsing, text chunking, ONNX embedding generation, vector similarity indexing, and WebGPU LLM generation occur locally with zero server-side compute or external API calls.
+**▶ [Try it in the browser](https://rag.livive.net/)** — load the 21-document
+Northstar policy corpus, ask a benchmark question, and inspect every retrieved
+chunk, vector score, and assembled prompt.
 
-[![rag-poc live demo](docs/assets/demos/latest/demo.gif)](https://jpeckenpaugh.github.io/rag-poc/)
+<p align="center">
+  <a href="https://rag.livive.net/">
+    <img src="docs/assets/demos/latest/demo.gif" alt="Northstar RAG POC demo: loading the PDF corpus, asking a benchmark question, inspecting vector retrieval, and streaming a grounded answer" width="100%">
+  </a>
+</p>
+<p align="center"><sub>30-second RAG workbench demo · <a href="https://rag.livive.net/">Try it live</a> · <a href="https://www.livive.net/p/rag-poc/">Livive project page</a></sub></p>
 
-## Quick Start
+## What it is
 
-```bash
+- **100% client-side.** PDF parsing, sliding-window chunking, ONNX embeddings,
+  vector search, and LLM inference all run in the browser. Nothing is uploaded,
+  and there is no backend or external API call.
+- **Grounded, cited answers.** 21 Northstar Urgent Care policy PDFs (64 pages,
+  ~367 chunks) are indexed in a flat `Float32Array` vector store searched with
+  an O(N) dot-product scan in under 2 ms.
+- **Local WebGPU generation.** WebLLM streams answers from Llama 3.2 1B by
+  default, with SmolLM2, Qwen2.5, and Gemma 4 hot-swappable from Settings.
+- **Graceful fallback.** Without WebGPU, the app switches to semantic retrieval
+  mode with ranked chunks, cosine scores, and source evidence instead of failing.
+- **Built for inspection.** A canvas PDF viewer, chunk inspector, vector-ranking
+  explorer, raw-prompt preview, and a 15-query benchmark (10 answerable +
+  5 guardrail) make every stage of the pipeline visible.
+
+## Quick start
+
+```sh
 git clone https://github.com/jpeckenpaugh/rag-poc.git
 cd rag-poc
 npm install
 npm run dev
 ```
 
-Visit `http://localhost:5173/rag-poc/` in a WebGPU-capable browser (Chrome, Edge, or Safari).
+Open `http://localhost:5173/` in a WebGPU-capable browser (Chrome, Edge, or
+Safari). The first run downloads the embedding and LLM weights into the browser
+cache; subsequent runs reuse them.
 
-### Test & Build
+Run the test suite and production build:
 
-```bash
+```sh
 npm test
 npm run build
 ```
 
-### Docker
+Or serve the built app in a container:
 
-```bash
+```sh
 docker compose -f docker/compose.yaml up --build
+# http://localhost:8080/
 ```
 
 ## Documentation
 
-- [Architecture, Corpus & Evaluation](docs/architecture.md)
-- [Configuration](config/default.json)
-- [Design Concept](concept.md)
-- [Implementation Plan](PLAN.md)
+| Doc | Contents |
+| --- | --- |
+| [Architecture & corpus](docs/architecture.md) | pipeline diagram, in-memory vector store, Northstar corpus, evaluation benchmark |
+| [Design concept](concept.md) | product and technical specification, architecture tenets |
+| [Implementation plan](PLAN.md) | phased build plan and sub-agent breakdown |
+| [Runtime config](config/default.json) | chunking, retrieval, and default model settings |
+
+## Project layout
+
+```
+src/          React UI, RAG engine, embedding worker, evaluation data
+public/       PDF corpus, manifest, precomputed chunks, icons
+docs/         architecture notes, Livive banner, and demo assets
+demos/        raw demo recording and screenshot gallery
+config/       runtime defaults
+docker/       Dockerfile and Compose stack
+scripts/      corpus cache builder and engine smoke test
+tests/        Node test suite for chunking and vector search
+test-runner/  showcase recording and site verification tooling
+.github/      CI and GitHub Pages deployment workflows
+```
 
 ## License
 
