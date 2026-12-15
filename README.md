@@ -113,8 +113,8 @@ docker compose -f docker/compose.yaml up --build
 | --- | --- |
 | [Architecture & corpus](docs/architecture.md) | pipeline diagram, in-memory vector store, Northstar corpus, evaluation benchmark |
 | [Retrieval evaluation](docs/retrieval-evaluation.md) | offline second corpus, Recall@k, unsupported-query behavior, p50/p95 latency benchmark |
-| [Design concept](concept.md) | product and technical specification, architecture tenets |
-| [Implementation plan](PLAN.md) | phased build plan and sub-agent breakdown |
+| [Design concept](docs/concept.md) | product and technical specification, architecture tenets |
+| [Implementation plan](docs/PLAN.md) | phased build plan and sub-agent breakdown |
 | [Runtime config](config/default.json) | chunking, retrieval, and default model settings |
 
 ## Project layout
