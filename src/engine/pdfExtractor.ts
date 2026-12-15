@@ -1,5 +1,23 @@
-import * as pdfjsLib from 'pdfjs-dist';
+import * as pdfjsNamespace from 'pdfjs-dist';
 import type { ExtractedDocument, ExtractedPage, CorpusDocument } from '../types/corpus';
+
+type PdfJsModule = typeof pdfjsNamespace;
+
+function resolvePdfJs(): PdfJsModule {
+  const ns = pdfjsNamespace as unknown as {
+    default?: Partial<PdfJsModule>;
+    getDocument?: PdfJsModule['getDocument'];
+  };
+  if (typeof ns.getDocument === 'function') {
+    return ns as PdfJsModule;
+  }
+  if (ns.default && typeof ns.default.getDocument === 'function') {
+    return ns.default as PdfJsModule;
+  }
+  throw new Error('PDF.js getDocument() is unavailable on the imported pdfjs-dist module.');
+}
+
+const pdfjsLib = resolvePdfJs();
 
 // PDF.js worker version fallback
 const PDFJS_VERSION = (pdfjsLib as unknown as { version?: string }).version || '3.2.146';
