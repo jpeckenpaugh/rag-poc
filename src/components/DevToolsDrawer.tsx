@@ -12,18 +12,23 @@ import {
   HardDrive,
 } from 'lucide-react';
 import type { ChunkRecord } from '../types/corpus';
-import type { RetrievedChunkMatch, AssembledPrompt } from '../engine/promptAssembler';
+import type { AssembledPrompt } from '../engine/promptAssembler';
 import type { GPUSupportResult } from '../engine/gpuCheck';
 import type { VectorStoreStats } from '../engine/vectorStore';
 import type { WebLLMClientState } from '../engine/webLLM';
+import type {
+  RetrievalMode,
+  ComponentSearchResult,
+  EvidenceSufficiencyResult,
+} from '../engine/retrieval';
 
 export interface DevToolsDrawerProps {
   isOpen: boolean;
-  activeTab: 'chunks' | 'search' | 'prompt' | 'diagnostics';
-  onTabChange: (tab: 'chunks' | 'search' | 'prompt' | 'diagnostics') => void;
+  activeTab: 'chunks' | 'search' | 'prompt' | 'diagnostics' | 'compare';
+  onTabChange: (tab: 'chunks' | 'search' | 'prompt' | 'diagnostics' | 'compare') => void;
   onClose: () => void;
   allChunks: ChunkRecord[];
-  latestSearchResults: RetrievedChunkMatch[];
+  latestSearchResults: ComponentSearchResult[];
   queryVectorSample: number[] | null;
   assembledPrompt: AssembledPrompt | null;
   gpuStatus: GPUSupportResult | null;
@@ -31,6 +36,10 @@ export interface DevToolsDrawerProps {
   llmState: WebLLMClientState;
   similarityThreshold: number;
   onInspectChunk: (chunk: ChunkRecord, score?: number) => void;
+  retrievalMode?: RetrievalMode;
+  onRetrievalModeChange?: (mode: RetrievalMode) => void;
+  latestSufficiency?: EvidenceSufficiencyResult | null;
+  onRunComparisonQuery?: (query: string) => void;
 }
 
 function formatBytes(bytes: number): string {
@@ -55,6 +64,10 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
   llmState,
   similarityThreshold,
   onInspectChunk,
+  retrievalMode = 'dense',
+  onRetrievalModeChange,
+  latestSufficiency,
+  onRunComparisonQuery,
 }) => {
   const [chunkDocFilter, setChunkDocFilter] = useState<string>('all');
   const [chunkSearchQuery, setChunkSearchQuery] = useState<string>('');
@@ -154,6 +167,19 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
             <Activity className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">4. Diagnostics</span>
             <span className="sm:hidden">System</span>
+          </button>
+
+          <button
+            onClick={() => onTabChange('compare')}
+            className={`py-1.5 px-2 rounded-md font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
+              activeTab === 'compare'
+                ? 'bg-indigo-600 text-white font-semibold shadow'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">5. Compare</span>
+            <span className="sm:hidden">Compare</span>
           </button>
         </div>
       </div>
@@ -467,6 +493,129 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 </div>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 5: Compact Comparison View */}
+      {activeTab === 'compare' && (
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-200 uppercase tracking-wider">
+                Retrieval Mode
+              </span>
+              <div className="flex gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+                {(['dense', 'bm25', 'rrf'] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    onClick={() => onRetrievalModeChange?.(mode)}
+                    className={`px-2.5 py-1 rounded text-xs font-medium transition ${
+                      retrievalMode === mode
+                        ? 'bg-indigo-600 text-white'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {mode === 'dense' ? 'Dense' : mode === 'bm25' ? 'BM25' : 'RRF'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-medium text-slate-400">
+                Run Reproducible Preset:
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {[
+                  {
+                    label: 'Supported',
+                    query: 'What are the clinic operating hours and triage intake steps?',
+                    badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                  },
+                  {
+                    label: 'Near-Miss',
+                    query: 'What is the policy for pediatric helicopter transport?',
+                    badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                  },
+                  {
+                    label: 'Unsupported',
+                    query: "What is Northstar's cryptocurrency staking policy?",
+                    badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+                  },
+                ].map((preset) => (
+                  <button
+                    key={preset.label}
+                    onClick={() => onRunComparisonQuery?.(preset.query)}
+                    className={`text-left p-2 rounded-lg border transition hover:brightness-110 ${preset.badge}`}
+                  >
+                    <div className="text-xs font-semibold">{preset.label}</div>
+                    <div className="text-[11px] opacity-80 line-clamp-2 mt-0.5">
+                      {preset.query}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {latestSufficiency && (
+            <div
+              className={`rounded-xl p-3 border text-xs space-y-1 ${
+                latestSufficiency.sufficient
+                  ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-200'
+                  : 'bg-amber-950/30 border-amber-700/50 text-amber-200'
+              }`}
+            >
+              <div className="flex items-center justify-between font-semibold">
+                <span>
+                  Decision:{' '}
+                  {latestSufficiency.sufficient
+                    ? 'Sufficient Evidence (Proceed to Generation)'
+                    : 'Insufficient Evidence (Abstained)'}
+                </span>
+                <span className="text-[11px] opacity-80">
+                  Lexical overlap: {(latestSufficiency.signals.lexicalOverlap * 100).toFixed(0)}%
+                </span>
+              </div>
+              <p className="text-[11px] opacity-90">{latestSufficiency.reason}</p>
+            </div>
+          )}
+
+          <div className="space-y-2">
+            <div className="text-xs font-semibold text-slate-300">
+              Ranked Passages ({latestSearchResults.length})
+            </div>
+            {latestSearchResults.length === 0 ? (
+              <div className="text-xs text-slate-500 italic">
+                Run a preset above to inspect ranked passages, component ranks, and abstention decisions.
+              </div>
+            ) : (
+              latestSearchResults.map((res, idx) => (
+                <div
+                  key={res.chunk.id}
+                  className="bg-slate-900/60 border border-slate-800 rounded-lg p-2.5 text-xs space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-indigo-300">
+                      #{idx + 1} · {res.chunk.docId} (p.{res.chunk.page})
+                    </span>
+                    <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                      <span>Score: {res.score.toFixed(4)}</span>
+                      {res.denseRank !== undefined && <span>Dense #{res.denseRank}</span>}
+                      {res.bm25Rank !== undefined && <span>BM25 #{res.bm25Rank}</span>}
+                      <button
+                        onClick={() => onInspectChunk(res.chunk, res.score)}
+                        className="text-indigo-400 hover:text-indigo-300 underline"
+                      >
+                        Inspect
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-slate-300 line-clamp-2">{res.chunk.text}</p>
+                </div>
+              ))
+            )}
           </div>
         </div>
       )}

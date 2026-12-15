@@ -14,8 +14,16 @@ import { extractTextFromUrl, extractTextFromPDF } from './engine/pdfExtractor';
 import { chunkDocument, chunkDocuments } from './engine/chunker';
 import { embedChunks, embedQuery, DEFAULT_EMBEDDING_MODEL_ID } from './engine/embeddings';
 import { InMemoryVectorStore, VectorStoreStats } from './engine/vectorStore';
+import {
+  BM25Index,
+  reciprocalRankFusion,
+  assessEvidenceSufficiency,
+  type RetrievalMode,
+  type ComponentSearchResult,
+  type EvidenceSufficiencyResult,
+} from './engine/retrieval';
 import { getWebLLMClient, WebLLMClientState, DEFAULT_MODEL_ID } from './engine/webLLM';
-import { assemblePrompt, AssembledPrompt, RetrievedChunkMatch } from './engine/promptAssembler';
+import { assemblePrompt, AssembledPrompt } from './engine/promptAssembler';
 import {
   loadChunksFromCache,
   saveChunksToCache,
@@ -71,11 +79,14 @@ export const App: React.FC = () => {
   const [llmState, setLlmState] = useState<WebLLMClientState>(webLLM.getState());
 
   // DevTools & Inspectability state
-  const [devToolsTab, setDevToolsTab] = useState<'chunks' | 'search' | 'prompt' | 'diagnostics'>('chunks');
+  const [devToolsTab, setDevToolsTab] = useState<'chunks' | 'search' | 'prompt' | 'diagnostics' | 'compare'>('chunks');
   const [allChunks, setAllChunks] = useState<ChunkRecord[]>([]);
-  const [latestSearchResults, setLatestSearchResults] = useState<RetrievedChunkMatch[]>([]);
+  const [retrievalMode, setRetrievalMode] = useState<RetrievalMode>('dense');
+  const [latestSearchResults, setLatestSearchResults] = useState<ComponentSearchResult[]>([]);
+  const [latestSufficiency, setLatestSufficiency] = useState<EvidenceSufficiencyResult | null>(null);
   const [queryVectorSample, setQueryVectorSample] = useState<number[] | null>(null);
   const [assembledPrompt, setAssembledPrompt] = useState<AssembledPrompt | null>(null);
+  const bm25Index = useMemo(() => new BM25Index(allChunks), [allChunks]);
 
   // PDF Viewer Focus State
   const [selectedPdfDocId, setSelectedPdfDocId] = useState<string>('NU-OPS-001');
@@ -369,19 +380,60 @@ export const App: React.FC = () => {
         const queryVector = await embedQuery(queryText, ragConfig.embeddingModelId);
         setQueryVectorSample(Array.from(queryVector.slice(0, 8)));
 
-        // Step 2: Dot-product linear scan search (Top-K, threshold from config)
-        const rankedMatches = vectorStore.search(
-          queryVector,
-          ragConfig.topK,
-          ragConfig.similarityThreshold
-        );
+        // Step 2: Retrieve candidates using selected mode (dense, bm25, or rrf)
+        let rankedMatches: ComponentSearchResult[] = [];
+        if (retrievalMode === 'bm25') {
+          rankedMatches = bm25Index.search(queryText, ragConfig.topK);
+        } else if (retrievalMode === 'rrf') {
+          const denseTop = vectorStore.search(
+            queryVector,
+            Math.max(ragConfig.topK * 3, 15),
+            ragConfig.similarityThreshold
+          );
+          const bm25Top = bm25Index.search(queryText, Math.max(ragConfig.topK * 3, 15));
+          rankedMatches = reciprocalRankFusion(denseTop, bm25Top, 60, ragConfig.topK);
+        } else {
+          rankedMatches = vectorStore.search(
+            queryVector,
+            ragConfig.topK,
+            ragConfig.similarityThreshold
+          );
+        }
         setLatestSearchResults(rankedMatches);
+
+        // Step 2b: Evidence sufficiency check before generation
+        const sufficiency = assessEvidenceSufficiency(queryText, rankedMatches, {
+          mode: retrievalMode,
+        });
+        setLatestSufficiency(sufficiency);
 
         // Step 3: Assemble strict anti-hallucination prompt
         const assembled = assemblePrompt(queryText, rankedMatches, {
-          similarityThreshold: ragConfig.similarityThreshold,
+          similarityThreshold: retrievalMode === 'dense' ? ragConfig.similarityThreshold : 0,
         });
         setAssembledPrompt(assembled);
+
+        if (!sufficiency.sufficient) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: assistantMsgId,
+              sender: 'assistant',
+              text: [
+                '### Insufficient Evidence — Answer Withheld',
+                `**Why:** ${sufficiency.reason}`,
+                '',
+                'The nearest retrieved passages are attached below for inspection, but they do not meet the evidence sufficiency threshold to generate a grounded answer.',
+              ].join('\n\n'),
+              timestamp: Date.now(),
+              isStreaming: false,
+              mode: 'retrieval-fallback',
+              citations: rankedMatches,
+            },
+          ]);
+          setIsGenerating(false);
+          return;
+        }
 
         // Add assistant placeholder with streaming flag
         setMessages((prev) => [
@@ -556,6 +608,10 @@ export const App: React.FC = () => {
               llmState={llmState}
               similarityThreshold={ragConfig.similarityThreshold}
               onInspectChunk={(chunk, score) => setInspectedChunk({ chunk, score })}
+              retrievalMode={retrievalMode}
+              onRetrievalModeChange={setRetrievalMode}
+              latestSufficiency={latestSufficiency}
+              onRunComparisonQuery={(q) => handleExecuteQuery(q)}
             />
           </div>
         )}

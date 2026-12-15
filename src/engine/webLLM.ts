@@ -75,6 +75,7 @@ export class WebLLMClient {
   private listeners: Set<ProgressListener> = new Set();
   private state: WebLLMClientState;
   private initPromise: Promise<MLCEngine> | null = null;
+  private initCancelled = false;
 
   constructor(modelId: string = DEFAULT_MODEL_ID) {
     this.modelId = modelId;
@@ -167,6 +168,7 @@ export class WebLLMClient {
 
     this.state.isInitializing = true;
     this.state.error = undefined;
+    this.initCancelled = false;
 
     const gpuSupport = await checkWebGPUSupport();
     if (!gpuSupport.supported) {
@@ -180,12 +182,17 @@ export class WebLLMClient {
       try {
         const engine = await CreateMLCEngine(this.modelId, {
           initProgressCallback: (report: InitProgressReport) => {
+            if (this.initCancelled) return;
             this.notifyProgress(report);
             if (customProgressCallback) {
               customProgressCallback(report);
             }
           },
         });
+        if (this.initCancelled) {
+          await engine.unload().catch(() => {});
+          throw new Error('Model download cancelled.');
+        }
         this.engine = engine;
         this.state.isInitializing = false;
         this.state.isReady = true;
@@ -212,6 +219,36 @@ export class WebLLMClient {
     })();
 
     return this.initPromise;
+  }
+
+  /**
+   * Cancels an in-progress model download/initialization.
+   */
+  public cancelInitialize(): void {
+    if (!this.state.isInitializing) return;
+    this.initCancelled = true;
+    this.state.isInitializing = false;
+    this.state.isReady = false;
+    this.state.error = 'Download cancelled by user.';
+    this.initPromise = null;
+    this.notifyProgress({
+      progress: 0,
+      timeElapsed: 0,
+      text: 'Download cancelled by user.',
+    });
+  }
+
+  /**
+   * Checks whether model weights appear in browser Cache Storage.
+   */
+  public async isModelCached(modelId: string = this.modelId): Promise<boolean> {
+    if (typeof caches === 'undefined') return false;
+    try {
+      const keys = await caches.keys();
+      return keys.some((k) => k.includes('webllm') || k.includes(modelId));
+    } catch {
+      return false;
+    }
   }
 
   /**
