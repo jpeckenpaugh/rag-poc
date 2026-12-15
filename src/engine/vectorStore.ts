@@ -84,12 +84,12 @@ export class InMemoryVectorStore {
    *
    * @param queryVector - Normalized Float32Array query embedding (384 dims)
    * @param topK - Maximum number of results to return (default: 5)
-   * @param threshold - Minimum similarity score threshold (default: 0.25)
+   * @param threshold - Minimum similarity score threshold (default: 0.05, matching config/default.json)
    */
   public search(
     queryVector: Float32Array,
     topK = 5,
-    threshold = 0.25
+    threshold = 0.05
   ): SearchResult[] {
     const scored: SearchResult[] = [];
 

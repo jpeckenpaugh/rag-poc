@@ -29,6 +29,7 @@ export interface DevToolsDrawerProps {
   gpuStatus: GPUSupportResult | null;
   storeStats: VectorStoreStats;
   llmState: WebLLMClientState;
+  similarityThreshold: number;
   onInspectChunk: (chunk: ChunkRecord, score?: number) => void;
 }
 
@@ -52,6 +53,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
   gpuStatus,
   storeStats,
   llmState,
+  similarityThreshold,
   onInspectChunk,
 }) => {
   const [chunkDocFilter, setChunkDocFilter] = useState<string>('all');
@@ -262,7 +264,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 Ranked Candidates & Cosine Similarity
               </h4>
               <span className="text-[10px] text-slate-500 font-mono">
-                Threshold: ≥ 0.25 Cosine Dot Product
+                Threshold: ≥ {similarityThreshold.toFixed(2)} Cosine Dot Product
               </span>
             </div>
 
@@ -273,7 +275,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
             ) : (
               <div className="space-y-2">
                 {latestSearchResults.map(({ chunk, score }, idx) => {
-                  const passThreshold = score >= 0.25;
+                  const passThreshold = score >= similarityThreshold;
                   const percent = (score * 100).toFixed(1);
 
                   return (
@@ -302,7 +304,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                             className={`font-mono font-bold text-xs px-2 py-0.5 rounded ${
                               score >= 0.45
                                 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
-                                : score >= 0.25
+                                : score >= similarityThreshold
                                 ? 'bg-indigo-950 text-indigo-300 border border-indigo-800'
                                 : 'bg-rose-950 text-rose-400 border border-rose-800'
                             }`}

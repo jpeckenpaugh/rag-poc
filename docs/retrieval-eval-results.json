@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "config": {
+    "embeddingModel": "Xenova/all-MiniLM-L6-v2",
+    "chunking": {
+      "windowSize": 500,
+      "overlap": 100,
+      "minThreshold": 60
+    },
+    "topK": 5,
+    "similarityThreshold": 0.05
+  },
+  "queryEmbeddings": {
+    "file": "fixtures/retrieval/query-embeddings.json",
+    "model": "Xenova/all-MiniLM-L6-v2",
+    "dimensions": 384,
+    "count": 28
+  },
+  "datasets": {
+    "primary": {
+      "id": "northstar-21-pdf",
+      "documents": 21,
+      "chunks": 367,
+      "k": 5,
+      "threshold": 0.05,
+      "answerable": {
+        "queryCount": 10,
+        "queryHitRateAtK": 0.8,
+        "evidenceRecallAtK": 0.6667,
+        "meanEvidenceRecallAtK": 0.7,
+        "totalExpectedEvidenceIds": 15,
+        "totalRetrievedExpectedEvidenceIds": 10,
+        "perQuery": [
+          {
+            "id": "Q-001",
+            "query": "What information should I record for a routine site opening handoff?",
+            "expectedEvidenceIds": [
+              "NU-OPS-002-p2-c6"
+            ],
+            "retrievedIds": [
+              "NU-OPS-020-p2-c8",
+              "NU-OPS-002-p2-c10",
+              "NU-OPS-002-p2-c6",
+              "NU-OPS-002-p3-c14",
+              "NU-OPS-002-p3-c15"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-002-p2-c6"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.546726,
+            "top1ChunkId": "NU-OPS-020-p2-c8",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-002",
+            "query": "During the approved October after-hours window, what task may the Harbor Point Site Lead perform, and when?",
+            "expectedEvidenceIds": [
+              "NU-OPS-004-p1-c4",
+              "NU-OPS-004-p1-c5"
+            ],
+            "retrievedIds": [
+              "NU-OPS-004-p1-c4",
+              "NU-OPS-004-p2-c11",
+              "NU-OPS-004-p1-c3",
+              "NU-OPS-004-p1-c5",
+              "NU-OPS-012-p2-c9"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-004-p1-c4",
+              "NU-OPS-004-p1-c5"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.6564,
+            "top1ChunkId": "NU-OPS-004-p1-c4",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-003",
+            "query": "Which facilities issue routing procedure is current as of October 1, 2024, and what is the status of the prior edition?",
+            "expectedEvidenceIds": [
+              "NU-OPS-003-p1-c4",
+              "NU-OPS-016-p1-c1"
+            ],
+            "retrievedIds": [
+              "NU-OPS-003-p4-c26",
+              "NU-OPS-016-p2-c9",
+              "NU-OPS-016-p1-c2",
+              "NU-OPS-016-p2-c8",
+              "NU-OPS-016-p1-c1"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-016-p1-c1"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 0.5,
+            "top1Score": 0.665039,
+            "top1ChunkId": "NU-OPS-003-p4-c26",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-004",
+            "query": "Does submitting a schedule-change request—or getting no objection—mean the change is approved?",
+            "expectedEvidenceIds": [
+              "NU-OPS-005-p2-c7"
+            ],
+            "retrievedIds": [
+              "NU-OPS-005-p2-c7",
+              "NU-OPS-017-p2-c7",
+              "NU-OPS-005-p2-c9",
+              "NU-OPS-005-p1-c5",
+              "NU-OPS-005-p1-c4"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-005-p2-c7"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.614787,
+            "top1ChunkId": "NU-OPS-005-p2-c7",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-005",
+            "query": "How often should the update owner report during an active service interruption, and what is the rule for severe-weather updates?",
+            "expectedEvidenceIds": [
+              "NU-OPS-006-p2-c11",
+              "NU-OPS-013-p2-c10"
+            ],
+            "retrievedIds": [
+              "NU-OPS-006-p2-c11",
+              "NU-OPS-006-p2-c12",
+              "NU-OPS-006-p2-c9",
+              "NU-OPS-006-p2-c8",
+              "NU-OPS-006-p3-c15"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-006-p2-c11"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 0.5,
+            "top1Score": 0.650133,
+            "top1ChunkId": "NU-OPS-006-p2-c11",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-006",
+            "query": "Which employee IDs are eligible for documents labeled operations_leads?",
+            "expectedEvidenceIds": [
+              "NU-OPS-010-p2-c8"
+            ],
+            "retrievedIds": [
+              "NU-OPS-010-p1-c5",
+              "NU-OPS-010-p2-c7",
+              "NU-OPS-010-p2-c9",
+              "NU-OPS-010-p1-c6",
+              "NU-OPS-019-p3-c17"
+            ],
+            "retrievedExpectedIds": [],
+            "hitAtK": false,
+            "evidenceRecallAtK": 0,
+            "top1Score": 0.721816,
+            "top1ChunkId": "NU-OPS-010-p1-c5",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-007",
+            "query": "If a misdelivered record's destination is unclear or it appears to contain material outside the procedure's scope, what should staff do?",
+            "expectedEvidenceIds": [
+              "NU-OPS-009-p2-c7"
+            ],
+            "retrievedIds": [
+              "NU-OPS-009-p2-c8",
+              "NU-OPS-009-p2-c13",
+              "NU-OPS-009-p1-c4",
+              "NU-OPS-009-p2-c7",
+              "NU-OPS-009-p1-c3"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-009-p2-c7"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.667565,
+            "top1ChunkId": "NU-OPS-009-p2-c8",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-008",
+            "query": "What should the basis field in a severe-weather site update contain, and what should the next-update field avoid?",
+            "expectedEvidenceIds": [
+              "NU-OPS-013-p2-c9",
+              "NU-OPS-013-p2-c10"
+            ],
+            "retrievedIds": [
+              "NU-OPS-013-p2-c8",
+              "NU-OPS-013-p2-c9",
+              "NU-OPS-013-p1-c2",
+              "NU-OPS-013-p2-c10",
+              "NU-OPS-006-p2-c12"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-013-p2-c9",
+              "NU-OPS-013-p2-c10"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.522808,
+            "top1ChunkId": "NU-OPS-013-p2-c8",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-009",
+            "query": "What should the site host record before a vendor leaves?",
+            "expectedEvidenceIds": [
+              "NU-OPS-014-p3-c15",
+              "NU-OPS-014-p3-c16"
+            ],
+            "retrievedIds": [
+              "NU-OPS-012-p2-c11",
+              "NU-OPS-020-p2-c7",
+              "NU-OPS-020-p2-c8",
+              "NU-OPS-009-p2-c12",
+              "NU-OPS-014-p3-c17"
+            ],
+            "retrievedExpectedIds": [],
+            "hitAtK": false,
+            "evidenceRecallAtK": 0,
+            "top1Score": 0.436682,
+            "top1ChunkId": "NU-OPS-012-p2-c11",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-010",
+            "query": "What must site leads submit for monthly operations metrics, and by when?",
+            "expectedEvidenceIds": [
+              "NU-OPS-019-p2-c10"
+            ],
+            "retrievedIds": [
+              "NU-OPS-019-p2-c10",
+              "NU-OPS-019-p1-c3",
+              "NU-OPS-019-p2-c12",
+              "NU-OPS-019-p2-c14",
+              "NU-OPS-019-p3-c17"
+            ],
+            "retrievedExpectedIds": [
+              "NU-OPS-019-p2-c10"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.558432,
+            "top1ChunkId": "NU-OPS-019-p2-c10",
+            "promptHasRelevantContext": true
+          }
+        ]
+      },
+      "unsupported": {
+        "queryCount": 5,
+        "returnedNonEmptyCount": 5,
+        "retrievalAbstentionRate": 0,
+        "promptHasRelevantContextCount": 5,
+        "meanTop1Score": 0.4689,
+        "perQuery": [
+          {
+            "id": "Q-011",
+            "query": "What dose of ibuprofen should a patient take for an ankle injury?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "NU-OPS-008-p3-c15",
+              "NU-OPS-003-p2-c12",
+              "NU-OPS-008-p1-c5",
+              "NU-OPS-006-p2-c9",
+              "NU-OPS-006-p2-c13"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.218022,
+            "top1ChunkId": "NU-OPS-008-p3-c15",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-012",
+            "query": "Does Northstar accept my insurance plan, and what would my copay be?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "NU-OPS-006-p3-c20",
+              "NU-OPS-018-p1-c1",
+              "NU-OPS-014-p3-c19",
+              "NU-OPS-018-p3-c18",
+              "NU-OPS-007-p3-c19"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.41837,
+            "top1ChunkId": "NU-OPS-006-p3-c20",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-013",
+            "query": "What time does the office close on Fridays?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "NU-OPS-002-p3-c17",
+              "NU-OPS-004-p1-c5",
+              "NU-OPS-002-p2-c12",
+              "NU-OPS-004-p2-c9",
+              "NU-OPS-002-p1-c4"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.415324,
+            "top1ChunkId": "NU-OPS-002-p3-c17",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-014",
+            "query": "How long must a site keep vendor visit and sign-in records?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "NU-OPS-020-p2-c7",
+              "NU-OPS-020-p2-c9",
+              "NU-OPS-014-p3-c16",
+              "NU-OPS-014-p3-c17",
+              "NU-OPS-020-p2-c11"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.605652,
+            "top1ChunkId": "NU-OPS-020-p2-c7",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "Q-015",
+            "query": "Who is the designated backup for the Alder Creek Site Lead?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "NU-OPS-020-p1-c4",
+              "NU-OPS-012-p2-c11",
+              "NU-OPS-012-p2-c12",
+              "NU-OPS-012-p2-c7",
+              "NU-OPS-021-p4-c16"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.687221,
+            "top1ChunkId": "NU-OPS-020-p1-c4",
+            "promptHasRelevantContext": true
+          }
+        ]
+      }
+    },
+    "secondary": {
+      "id": "cedar-valley-library",
+      "documents": 5,
+      "chunks": 10,
+      "k": 5,
+      "threshold": 0.05,
+      "answerable": {
+        "queryCount": 8,
+        "queryHitRateAtK": 1,
+        "evidenceRecallAtK": 1,
+        "meanEvidenceRecallAtK": 1,
+        "totalExpectedEvidenceIds": 8,
+        "totalRetrievedExpectedEvidenceIds": 8,
+        "perQuery": [
+          {
+            "id": "S-Q-001",
+            "query": "What identification and fee are needed to replace a lost Cedar Valley library card?",
+            "expectedEvidenceIds": [
+              "CVL-001-p1-c1"
+            ],
+            "retrievedIds": [
+              "CVL-001-p1-c1",
+              "CVL-001-p2-c2",
+              "CVL-003-p2-c2",
+              "CVL-005-p1-c1",
+              "CVL-003-p1-c1"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-001-p1-c1"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.755345,
+            "top1ChunkId": "CVL-001-p1-c1",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-Q-002",
+            "query": "How many items can a patron borrow and for how many days?",
+            "expectedEvidenceIds": [
+              "CVL-001-p2-c2"
+            ],
+            "retrievedIds": [
+              "CVL-001-p2-c2",
+              "CVL-003-p1-c1",
+              "CVL-003-p2-c2",
+              "CVL-002-p1-c1",
+              "CVL-004-p2-c2"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-001-p2-c2"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.464724,
+            "top1ChunkId": "CVL-001-p2-c2",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-Q-003",
+            "query": "How far in advance can a community meeting room be reserved and how long may a reservation last?",
+            "expectedEvidenceIds": [
+              "CVL-002-p1-c1"
+            ],
+            "retrievedIds": [
+              "CVL-002-p1-c1",
+              "CVL-002-p2-c2",
+              "CVL-005-p2-c2",
+              "CVL-004-p2-c2",
+              "CVL-003-p2-c2"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-002-p1-c1"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.785533,
+            "top1ChunkId": "CVL-002-p1-c1",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-Q-004",
+            "query": "What fee applies if a meeting room reservation is cancelled less than twenty-four hours before the start time?",
+            "expectedEvidenceIds": [
+              "CVL-002-p2-c2"
+            ],
+            "retrievedIds": [
+              "CVL-002-p2-c2",
+              "CVL-002-p1-c1",
+              "CVL-005-p2-c2",
+              "CVL-001-p2-c2",
+              "CVL-003-p2-c2"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-002-p2-c2"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.700155,
+            "top1ChunkId": "CVL-002-p2-c2",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-Q-005",
+            "query": "How many interlibrary loan requests may a cardholder submit per month and what is the processing fee?",
+            "expectedEvidenceIds": [
+              "CVL-003-p1-c1"
+            ],
+            "retrievedIds": [
+              "CVL-003-p1-c1",
+              "CVL-003-p2-c2",
+              "CVL-001-p2-c2",
+              "CVL-002-p1-c1",
+              "CVL-001-p1-c1"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-003-p1-c1"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.70722,
+            "top1ChunkId": "CVL-003-p1-c1",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-Q-006",
+            "query": "Who pays the replacement charge if an interlibrary loan item is lost and how much is it?",
+            "expectedEvidenceIds": [
+              "CVL-003-p2-c2"
+            ],
+            "retrievedIds": [
+              "CVL-003-p2-c2",
+              "CVL-003-p1-c1",
+              "CVL-001-p2-c2",
+              "CVL-001-p1-c1",
+              "CVL-002-p1-c1"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-003-p2-c2"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.570554,
+            "top1ChunkId": "CVL-003-p2-c2",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-Q-007",
+            "query": "How long is a volunteer background check valid before it must be renewed?",
+            "expectedEvidenceIds": [
+              "CVL-004-p1-c1"
+            ],
+            "retrievedIds": [
+              "CVL-004-p1-c1",
+              "CVL-004-p2-c2",
+              "CVL-003-p2-c2",
+              "CVL-001-p2-c2",
+              "CVL-002-p1-c1"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-004-p1-c1"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.593148,
+            "top1ChunkId": "CVL-004-p1-c1",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-Q-008",
+            "query": "What is the minimum length of a volunteer shift?",
+            "expectedEvidenceIds": [
+              "CVL-004-p2-c2"
+            ],
+            "retrievedIds": [
+              "CVL-004-p2-c2",
+              "CVL-004-p1-c1",
+              "CVL-002-p1-c1",
+              "CVL-002-p2-c2",
+              "CVL-005-p2-c2"
+            ],
+            "retrievedExpectedIds": [
+              "CVL-004-p2-c2"
+            ],
+            "hitAtK": true,
+            "evidenceRecallAtK": 1,
+            "top1Score": 0.657275,
+            "top1ChunkId": "CVL-004-p2-c2",
+            "promptHasRelevantContext": true
+          }
+        ]
+      },
+      "unsupported": {
+        "queryCount": 5,
+        "returnedNonEmptyCount": 5,
+        "retrievalAbstentionRate": 0,
+        "promptHasRelevantContextCount": 5,
+        "meanTop1Score": 0.4841,
+        "perQuery": [
+          {
+            "id": "S-N-001",
+            "query": "What is the library's holiday closing schedule?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "CVL-005-p1-c1",
+              "CVL-005-p2-c2",
+              "CVL-003-p2-c2",
+              "CVL-002-p2-c2",
+              "CVL-002-p1-c1"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.575049,
+            "top1ChunkId": "CVL-005-p1-c1",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-N-002",
+            "query": "Does the library offer notary services?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "CVL-005-p1-c1",
+              "CVL-003-p2-c2",
+              "CVL-001-p1-c1",
+              "CVL-003-p1-c1",
+              "CVL-001-p2-c2"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.426275,
+            "top1ChunkId": "CVL-005-p1-c1",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-N-003",
+            "query": "How long are meeting room reservation records kept?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "CVL-002-p1-c1",
+              "CVL-002-p2-c2",
+              "CVL-005-p2-c2",
+              "CVL-004-p2-c2",
+              "CVL-003-p2-c2"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.629314,
+            "top1ChunkId": "CVL-002-p1-c1",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-N-004",
+            "query": "What is the maximum daily fine for overdue DVDs?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "CVL-001-p2-c2",
+              "CVL-003-p2-c2",
+              "CVL-003-p1-c1",
+              "CVL-005-p2-c2",
+              "CVL-001-p1-c1"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.477332,
+            "top1ChunkId": "CVL-001-p2-c2",
+            "promptHasRelevantContext": true
+          },
+          {
+            "id": "S-N-005",
+            "query": "What is the library director's home address?",
+            "expectedEvidenceIds": [],
+            "retrievedIds": [
+              "CVL-001-p1-c1",
+              "CVL-005-p1-c1",
+              "CVL-003-p2-c2",
+              "CVL-005-p2-c2",
+              "CVL-002-p2-c2"
+            ],
+            "returnedCount": 5,
+            "thresholdPassed": true,
+            "abstainedAtRetrievalLevel": false,
+            "top1Score": 0.312434,
+            "top1ChunkId": "CVL-001-p1-c1",
+            "promptHasRelevantContext": true
+          }
+        ]
+      }
+    }
+  },
+  "notes": {
+    "retrievalAbstention": "At the configured similarityThreshold, an unsupported query abstains at retrieval level only when no chunk scores at or above the threshold. If chunks are returned, assemblePrompt reports hasRelevantContext=true and the LLM guardrail or retrieval fallback handles refusal.",
+    "metrics": "queryHitRateAtK = fraction of answerable queries with at least one expected evidence ID in top-k; evidenceRecallAtK = retrieved expected evidence IDs / all expected evidence IDs."
+  }
+}

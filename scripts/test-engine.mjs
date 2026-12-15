@@ -49,7 +49,7 @@ class InMemoryVectorStore {
   clear() {
     this.chunks = [];
   }
-  search(queryVector, topK = 5, threshold = 0.25) {
+  search(queryVector, topK = 5, threshold = 0.05) {
     const scored = [];
     for (let i = 0; i < this.chunks.length; i++) {
       const chunk = this.chunks[i];

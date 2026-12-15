@@ -23,19 +23,22 @@ import {
 } from './engine/chunkCache';
 import { EvaluationQuery } from './data/evaluationQueries';
 import { CorpusDocument, ChunkRecord } from './types/corpus';
+import runtimeConfig from '../config/default.json';
 
 export const App: React.FC = () => {
   // Navigation / View State: 'about' (default on load) | 'chat' | 'documents' | 'devtools'
   const [currentView, setCurrentView] = useState<AppViewMode>('about');
 
   // Pipeline Configuration State
+  // Defaults mirror config/default.json, which is the single source of truth
+  // shared with the offline retrieval evaluation harness.
   const [ragConfig, setRagConfig] = useState<RAGConfig>({
     llmModelId: DEFAULT_MODEL_ID,
-    embeddingModelId: DEFAULT_EMBEDDING_MODEL_ID,
-    windowSize: 500,
-    overlap: 100,
-    topK: 5,
-    similarityThreshold: 0.05,
+    embeddingModelId: runtimeConfig.models.embedding ?? DEFAULT_EMBEDDING_MODEL_ID,
+    windowSize: runtimeConfig.chunking.windowSize,
+    overlap: runtimeConfig.chunking.overlap,
+    topK: runtimeConfig.retrieval.topK,
+    similarityThreshold: runtimeConfig.retrieval.similarityThreshold,
   });
 
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
@@ -551,6 +554,7 @@ export const App: React.FC = () => {
               gpuStatus={gpuStatus}
               storeStats={storeStats}
               llmState={llmState}
+              similarityThreshold={ragConfig.similarityThreshold}
               onInspectChunk={(chunk, score) => setInspectedChunk({ chunk, score })}
             />
           </div>

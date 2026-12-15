@@ -30,7 +30,7 @@ chunk, vector score, and assembled prompt.
   vector search, and LLM inference all run in the browser. Nothing is uploaded,
   and there is no backend or external API call.
 - **Grounded, cited answers.** 21 Northstar Urgent Care policy PDFs (64 pages,
-  ~367 chunks) are indexed in a flat `Float32Array` vector store searched with
+  367 chunks) are indexed in a flat `Float32Array` vector store searched with
   an O(N) dot-product scan in under 2 ms.
 - **Local WebGPU generation.** WebLLM streams answers from Llama 3.2 1B by
   default, with SmolLM2, Qwen2.5, and Gemma 4 hot-swappable from Settings.
@@ -60,6 +60,24 @@ npm test
 npm run build
 ```
 
+Run the offline retrieval evaluation and latency benchmark (cached embeddings, no
+generation model download):
+
+```sh
+npm run eval:retrieval
+npm run bench:retrieval
+```
+
+Current evaluation reports **Recall@5 0.6667 (10/15) on the 21-PDF Northstar corpus**
+(367 chunks, 10 answerable queries) and **Recall@5 1.0 (8/8) on the 10-chunk Cedar
+Valley second corpus** (8 answerable + 5 unanswerable queries), with `k=5` and
+`similarityThreshold=0.05`. At that threshold unanswerable queries still return
+chunks rather than abstaining at retrieval level. Retrieval-only search (WebGPU
+disabled, cached 384-dim embeddings) measures p50/p95 **0.17/0.20 ms at 367 chunks**
+and **31.09/41.23 ms at 50,000 chunks** on an Apple M4 / Node v26.12.0. See
+[docs/retrieval-evaluation.md](docs/retrieval-evaluation.md) for method, fixture
+provenance, and full results.
+
 Or serve the built app in a container:
 
 ```sh
@@ -72,6 +90,7 @@ docker compose -f docker/compose.yaml up --build
 | Doc | Contents |
 | --- | --- |
 | [Architecture & corpus](docs/architecture.md) | pipeline diagram, in-memory vector store, Northstar corpus, evaluation benchmark |
+| [Retrieval evaluation](docs/retrieval-evaluation.md) | offline second corpus, Recall@k, unsupported-query behavior, p50/p95 latency benchmark |
 | [Design concept](concept.md) | product and technical specification, architecture tenets |
 | [Implementation plan](PLAN.md) | phased build plan and sub-agent breakdown |
 | [Runtime config](config/default.json) | chunking, retrieval, and default model settings |
@@ -85,8 +104,9 @@ docs/         architecture notes, Livive banner, and demo assets
 demos/        raw demo recording and screenshot gallery
 config/       runtime defaults
 docker/       Dockerfile and Compose stack
-scripts/      corpus cache builder and engine smoke test
-tests/        Node test suite for chunking and vector search
+fixtures/     committed second corpus, labeled queries, cached embeddings
+scripts/      corpus cache builder, fixture generator, engine smoke test, eval and benchmark
+tests/        Node test suite for chunking, vector search, offline retrieval eval and fallback
 test-runner/  showcase recording and site verification tooling
 .github/      CI and GitHub Pages deployment workflows
 ```

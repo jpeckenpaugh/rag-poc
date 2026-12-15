@@ -5,7 +5,8 @@
     "minThreshold": 60
   },
   "retrieval": {
-    "topK": 5
+    "topK": 5,
+    "similarityThreshold": 0.05
   },
   "models": {
     "embedding": "Xenova/all-MiniLM-L6-v2",

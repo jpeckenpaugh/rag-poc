@@ -8,7 +8,7 @@ export interface RetrievedChunkMatch {
 export interface PromptAssemblyOptions {
   /**
    * Minimum similarity score threshold for chunks to be considered relevant.
-   * If not provided, defaults to 0.15.
+   * If not provided, defaults to 0.05 (matching config/default.json).
    */
   similarityThreshold?: number;
 }

@@ -1,0 +1,82 @@
+[
+  {
+    "docId": "CVL-001",
+    "filename": "CVL-001.json",
+    "title": "Library Card and Borrowing Basics",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "Cedar Valley Community Library card policy. Adults must show photo identification and proof of local address to receive a library card. A lost or stolen card can be replaced at the front desk for a three dollar replacement fee. Staff record the replacement in the patron account and void the old barcode immediately."
+      },
+      {
+        "pageNumber": 2,
+        "text": "Standard borrowing limits are ten items per card for twenty-one days. Patrons may renew an item twice online unless another patron has placed a hold. Overdue materials cost twenty-five cents per day per item, and the overdue fine cap is ten dollars per card. Reference materials do not circulate."
+      }
+    ]
+  },
+  {
+    "docId": "CVL-002",
+    "filename": "CVL-002.json",
+    "title": "Meeting Room Reservations",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "Community meeting rooms may be reserved up to thirty days in advance by cardholders in good standing. Each household may hold at most two active reservations per month, and each reservation is limited to three hours. The posted room fee is fifteen dollars for nonprofit groups and thirty dollars for all other groups."
+      },
+      {
+        "pageNumber": 2,
+        "text": "Cancel a meeting room reservation at least twenty-four hours before the start time to avoid a ten dollar no-show fee. The Oak Room seats twelve people and has a wall-mounted display. Groups must leave the room tidy and may not access the staff kitchen or storage closets."
+      }
+    ]
+  },
+  {
+    "docId": "CVL-003",
+    "filename": "CVL-003.json",
+    "title": "Interlibrary Loan Requests",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "Cardholders may submit up to five interlibrary loan requests per month. Each request carries a two dollar processing fee payable when the item arrives. Requested materials normally arrive within seven to fourteen business days, depending on the lending library's shipping schedule and available courier routes."
+      },
+      {
+        "pageNumber": 2,
+        "text": "The lending library decides whether an interlibrary loan renewal is allowed, so front desk staff must submit the renewal request at least four days before the due date. If an interlibrary loan item is lost, the borrower is responsible for a forty-five dollar replacement charge set by the lending library."
+      }
+    ]
+  },
+  {
+    "docId": "CVL-004",
+    "filename": "CVL-004.json",
+    "title": "Volunteer Onboarding and Badges",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "New library volunteers complete a background check that remains valid for two years from the completion date. Volunteer orientation is held on the first Tuesday of every month, and volunteers collect their badge from the front desk after orientation. Badges must be worn visibly during every scheduled shift."
+      },
+      {
+        "pageNumber": 2,
+        "text": "Volunteer shifts must be at least two hours long and are scheduled by the volunteer coordinator. Volunteers record their hours in the binder at the circulation desk at the end of each shift. Volunteers may not carry keys to the book drop or open the building alone."
+      }
+    ]
+  },
+  {
+    "docId": "CVL-005",
+    "filename": "CVL-005.json",
+    "title": "Unresolved Desk Questions Log",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "The following desk questions remain open and have no verified answer in the current Cedar Valley Community Library handbook: What is the library's holiday closing schedule? The holiday calendar is pending board approval. Does the library offer notary services? Staff are awaiting a decision from the director."
+      },
+      {
+        "pageNumber": 2,
+        "text": "Open question log continued. How long are meeting room reservation records kept? The retention period is marked open with no answer established. Questions in this log must not be answered by borrowing rules from other library documents."
+      }
+    ]
+  }
+]

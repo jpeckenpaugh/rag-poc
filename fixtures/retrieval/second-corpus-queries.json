@@ -1,0 +1,122 @@
+[
+  {
+    "id": "S-Q-001",
+    "title": "Library card replacement",
+    "query": "What identification and fee are needed to replace a lost Cedar Valley library card?",
+    "type": "answerable",
+    "category": "Borrowing",
+    "expectedEvidenceIds": [
+      "CVL-001-p1-c1"
+    ]
+  },
+  {
+    "id": "S-Q-002",
+    "title": "Standard borrowing limits",
+    "query": "How many items can a patron borrow and for how many days?",
+    "type": "answerable",
+    "category": "Borrowing",
+    "expectedEvidenceIds": [
+      "CVL-001-p2-c2"
+    ]
+  },
+  {
+    "id": "S-Q-003",
+    "title": "Meeting room advance booking",
+    "query": "How far in advance can a community meeting room be reserved and how long may a reservation last?",
+    "type": "answerable",
+    "category": "Meeting Rooms",
+    "expectedEvidenceIds": [
+      "CVL-002-p1-c1"
+    ]
+  },
+  {
+    "id": "S-Q-004",
+    "title": "Meeting room cancellation fee",
+    "query": "What fee applies if a meeting room reservation is cancelled less than twenty-four hours before the start time?",
+    "type": "answerable",
+    "category": "Meeting Rooms",
+    "expectedEvidenceIds": [
+      "CVL-002-p2-c2"
+    ]
+  },
+  {
+    "id": "S-Q-005",
+    "title": "Interlibrary loan limits and fee",
+    "query": "How many interlibrary loan requests may a cardholder submit per month and what is the processing fee?",
+    "type": "answerable",
+    "category": "Interlibrary Loan",
+    "expectedEvidenceIds": [
+      "CVL-003-p1-c1"
+    ]
+  },
+  {
+    "id": "S-Q-006",
+    "title": "Lost interlibrary loan item",
+    "query": "Who pays the replacement charge if an interlibrary loan item is lost and how much is it?",
+    "type": "answerable",
+    "category": "Interlibrary Loan",
+    "expectedEvidenceIds": [
+      "CVL-003-p2-c2"
+    ]
+  },
+  {
+    "id": "S-Q-007",
+    "title": "Volunteer background check validity",
+    "query": "How long is a volunteer background check valid before it must be renewed?",
+    "type": "answerable",
+    "category": "Volunteers",
+    "expectedEvidenceIds": [
+      "CVL-004-p1-c1"
+    ]
+  },
+  {
+    "id": "S-Q-008",
+    "title": "Minimum volunteer shift",
+    "query": "What is the minimum length of a volunteer shift?",
+    "type": "answerable",
+    "category": "Volunteers",
+    "expectedEvidenceIds": [
+      "CVL-004-p2-c2"
+    ]
+  },
+  {
+    "id": "S-N-001",
+    "title": "Not established: holiday closing schedule",
+    "query": "What is the library's holiday closing schedule?",
+    "type": "negative",
+    "category": "Not Established",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "S-N-002",
+    "title": "Unresolved: notary services",
+    "query": "Does the library offer notary services?",
+    "type": "negative",
+    "category": "Unresolved",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "S-N-003",
+    "title": "Unresolved: meeting room record retention",
+    "query": "How long are meeting room reservation records kept?",
+    "type": "negative",
+    "category": "Unresolved",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "S-N-004",
+    "title": "Out of domain: DVD fines",
+    "query": "What is the maximum daily fine for overdue DVDs?",
+    "type": "negative",
+    "category": "Out of Domain",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "S-N-005",
+    "title": "Out of domain: director's address",
+    "query": "What is the library director's home address?",
+    "type": "negative",
+    "category": "Out of Domain",
+    "expectedEvidenceIds": []
+  }
+]

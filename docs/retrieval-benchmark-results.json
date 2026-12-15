@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T03:11:13.133Z",
+  "config": {
+    "embeddingModel": "Xenova/all-MiniLM-L6-v2",
+    "chunking": {
+      "windowSize": 500,
+      "overlap": 100,
+      "minThreshold": 60
+    },
+    "topK": 5,
+    "similarityThreshold": 0.05,
+    "vectorDimensions": 384
+  },
+  "workload": {
+    "corpus": "northstar-21-pdf committed vectors (367 real chunks) + deterministic synthetic repeats for larger N",
+    "fixedQueryCount": 15,
+    "queryIds": [
+      "Q-001",
+      "Q-002",
+      "Q-003",
+      "Q-004",
+      "Q-005",
+      "Q-006",
+      "Q-007",
+      "Q-008",
+      "Q-009",
+      "Q-010",
+      "Q-011",
+      "Q-012",
+      "Q-013",
+      "Q-014",
+      "Q-015"
+    ],
+    "queryEmbeddings": "fixtures/retrieval/query-embeddings.json (cached; embedding time excluded)",
+    "warmupSearchesPerSize": 30,
+    "repsPerQuery": 25,
+    "timedOperation": "InMemoryVectorStore.search(queryVector, topK, threshold)",
+    "percentileMethod": "nearest-rank on sorted per-search samples"
+  },
+  "device": {
+    "runtime": "Node v26.12.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.0.0",
+    "cpuModel": "Apple M4",
+    "cpuCount": 10,
+    "totalMemoryMB": 16384,
+    "webgpu": "disabled/unavailable (Node retrieval-only path; navigator.gpu not present, no generation or embedding model loaded)"
+  },
+  "results": [
+    {
+      "chunks": 367,
+      "vectorDimensions": 384,
+      "vectorMemoryBytes": 563712,
+      "samples": 375,
+      "p50Ms": 0.174,
+      "p95Ms": 0.1952,
+      "meanMs": 0.1775,
+      "minMs": 0.142,
+      "maxMs": 1.0005
+    },
+    {
+      "chunks": 1000,
+      "vectorDimensions": 384,
+      "vectorMemoryBytes": 1536000,
+      "samples": 375,
+      "p50Ms": 0.5052,
+      "p95Ms": 0.58,
+      "meanMs": 0.5042,
+      "minMs": 0.4052,
+      "maxMs": 0.6731
+    },
+    {
+      "chunks": 5000,
+      "vectorDimensions": 384,
+      "vectorMemoryBytes": 7680000,
+      "samples": 375,
+      "p50Ms": 2.6469,
+      "p95Ms": 3.1109,
+      "meanMs": 2.7724,
+      "minMs": 2.189,
+      "maxMs": 9.4408
+    },
+    {
+      "chunks": 10000,
+      "vectorDimensions": 384,
+      "vectorMemoryBytes": 15360000,
+      "samples": 375,
+      "p50Ms": 5.4583,
+      "p95Ms": 5.844,
+      "meanMs": 5.3853,
+      "minMs": 3.92,
+      "maxMs": 6.5283
+    },
+    {
+      "chunks": 25000,
+      "vectorDimensions": 384,
+      "vectorMemoryBytes": 38400000,
+      "samples": 375,
+      "p50Ms": 14.3431,
+      "p95Ms": 15.9065,
+      "meanMs": 14.3358,
+      "minMs": 11.7271,
+      "maxMs": 18.8173
+    },
+    {
+      "chunks": 50000,
+      "vectorDimensions": 384,
+      "vectorMemoryBytes": 76800000,
+      "samples": 375,
+      "p50Ms": 31.0883,
+      "p95Ms": 41.2273,
+      "meanMs": 31.6164,
+      "minMs": 22.4312,
+      "maxMs": 73.275
+    }
+  ]
+}
