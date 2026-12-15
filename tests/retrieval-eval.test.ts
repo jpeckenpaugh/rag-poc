@@ -49,10 +49,15 @@ describe('offline retrieval evaluation fixtures and config', () => {
     assert.equal(report.datasets.secondary.k, config.retrieval.topK);
     assert.equal(report.datasets.secondary.threshold, config.retrieval.similarityThreshold);
 
+    assert.equal(report.datasets.tertiary.documents, 10);
+    assert.equal(report.datasets.tertiary.chunks, 20);
+    assert.equal(report.datasets.tertiary.answerable.queryCount, 28);
+    assert.equal(report.datasets.tertiary.unsupported.queryCount, 14);
+
     assert.equal(report.config.embeddingModel, config.models.embedding);
     assert.equal(report.queryEmbeddings.model, config.models.embedding);
     assert.equal(report.queryEmbeddings.dimensions, 384);
-    assert.equal(report.queryEmbeddings.count, 28);
+    assert.equal(report.queryEmbeddings.count, 70);
   });
 
   it('checks expected evidence IDs for the labeled second corpus', async () => {

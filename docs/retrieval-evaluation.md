@@ -28,7 +28,18 @@ Committed outputs: `docs/retrieval-eval-results.json` and
 - Second labeled corpus: 5 Cedar Valley Community Library documents in
   `fixtures/retrieval/second-corpus.json`, **10 runtime chunks**, 8 answerable
   queries with expected evidence chunk IDs, 5 unanswerable/negative queries.
-- Query embeddings: 28 cached vectors in `fixtures/retrieval/query-embeddings.json`.
+- Third real-document corpus (`standards-rfc-nist`): 10 public technical
+  standards documents (9 IETF RFCs: RFC 9110, RFC 9111, RFC 8259, RFC 8446,
+  RFC 7519, RFC 6749, RFC 5322, RFC 3986, RFC 2119; plus NIST SP 800-63B) in
+  `fixtures/retrieval/third-corpus.json`, **20 runtime chunks**, **42 reviewed
+  queries** in `fixtures/retrieval/third-corpus-queries.json` (28 answerable
+  covering exact identifiers, paraphrases, and multi-passage questions; 14
+  unsupported covering 8 near-misses and 6 out-of-domain questions).
+  - Provenance & rights: IETF RFCs (IETF Trust / RFC Editor, `https://www.rfc-editor.org/rfc/rfcXXXX`)
+    and NIST SP 800-63B (US Federal Government work, public domain,
+    `https://pages.nist.gov/800-63-3/sp800-63b.html`), retrieved/authored for
+    offline evaluation without redistribution restrictions.
+- Query embeddings: 70 cached vectors in `fixtures/retrieval/query-embeddings.json`.
 - Fixture generator (local only, downloads the embedding model):
   `node scripts/build-retrieval-fixtures.mjs`. See `fixtures/retrieval/README.md`.
 

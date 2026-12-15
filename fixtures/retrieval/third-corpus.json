@@ -1,0 +1,162 @@
+[
+  {
+    "docId": "RFC-9110",
+    "filename": "RFC-9110.json",
+    "title": "RFC 9110: HTTP Semantics",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 9110 defines the semantics of HTTP/1.1, HTTP/2, and HTTP/3. Request methods indicate the purpose of the request. Safe methods such as GET, HEAD, OPTIONS, and TRACE are defined as read-only and do not alter server state. Idempotent methods include GET, HEAD, PUT, DELETE, OPTIONS, and TRACE; multiple identical requests with an idempotent method have the same intended effect on the server as a single such request. POST and PATCH are neither safe nor idempotent by default."
+      },
+      {
+        "pageNumber": 2,
+        "text": "HTTP status codes are three-digit integers grouped into five classes. 2xx indicates success, such as 200 OK, 201 Created, and 204 No Content. 3xx indicates redirection, including 301 Moved Permanently, 304 Not Modified, and 308 Permanent Redirect. 4xx indicates client error, such as 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, and 429 Too Many Requests. 5xx indicates server error, including 500 Internal Server Error, 502 Bad Gateway, and 503 Service Unavailable."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-9111",
+    "filename": "RFC-9111.json",
+    "title": "RFC 9111: HTTP Caching",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 9111 specifies how HTTP caches store and reuse responses. A cache MUST NOT store a response to a request unless the request method is understood by the cache and the response status code is final. The Cache-Control header field is used to specify directives for caches along the request/response chain. The max-age=N response directive indicates that the response is to be considered stale after its age is greater than N seconds."
+      },
+      {
+        "pageNumber": 2,
+        "text": "The no-store directive indicates that a cache MUST NOT store any part of either the immediate request or response. In contrast, no-cache indicates that the response can be stored in a cache, but MUST NOT be used to satisfy a subsequent request without successful validation on the origin server. Conditional requests using ETag with If-None-Match or Last-Modified with If-Modified-Since allow caches to revalidate stale entries and receive 304 Not Modified."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-8259",
+    "filename": "RFC-8259.json",
+    "title": "RFC 8259: The JSON Data Interchange Format",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 8259 defines JavaScript Object Notation (JSON), a lightweight, text-based, language-independent data interchange format. JSON can represent four primitive types (strings, numbers, booleans, and null) and two structured types (objects and arrays). An object is an unordered collection of zero or more name/value pairs, where a name is a string and a value is a string, number, boolean, null, object, or array."
+      },
+      {
+        "pageNumber": 2,
+        "text": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8. Implementations MUST NOT add a byte order mark (BOM) to the beginning of a networked-transmitted JSON text. Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted in JSON. Trailing commas in objects or arrays are not valid JSON syntax."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-8446",
+    "filename": "RFC-8446.json",
+    "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 8446 defines TLS 1.3, which provides a secure channel between two communicating peers with authentication, confidentiality, and integrity. TLS 1.3 removes legacy cryptographic algorithms including RC4, SHA-1, MD5, 3DES, and static RSA key exchange. All handshake messages after the ServerHello are encrypted, and only Authenticated Encryption with Associated Data (AEAD) ciphers such as AES-GCM and ChaCha20-Poly1305 are permitted."
+      },
+      {
+        "pageNumber": 2,
+        "text": "TLS 1.3 reduces handshake latency to one round trip (1-RTT) for a full handshake and supports zero round-trip time (0-RTT) resumption using pre-shared keys (PSKs). However, 0-RTT early data is not replay-protected by the TLS layer itself, so servers MUST NOT accept 0-RTT data for non-idempotent operations unless application-level replay protection is enforced."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-7519",
+    "filename": "RFC-7519.json",
+    "title": "RFC 7519: JSON Web Token (JWT)",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 7519 defines JSON Web Token (JWT), a compact, URL-safe means of representing claims to be transferred between two parties. A JWT consists of three Base64url-encoded parts separated by dots: the JOSE Header, the JWT Claims Set, and the Signature or MAC. Registered claim names include iss (Issuer), sub (Subject), aud (Audience), exp (Expiration Time), nbf (Not Before), iat (Issued At), and jti (JWT ID)."
+      },
+      {
+        "pageNumber": 2,
+        "text": "When validating a JWT, the recipient MUST verify the cryptographic signature using the expected algorithm and reject tokens with the alg header set to none unless unsigned tokens are explicitly allowed by policy. The exp claim identifies the expiration time on or after which the JWT MUST NOT be accepted for processing, expressed as a NumericDate representing seconds since 1970-01-01T00:00:00Z UTC."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-6749",
+    "filename": "RFC-6749.json",
+    "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 6749 defines the OAuth 2.0 authorization framework, enabling a third-party application to obtain limited access to an HTTP service on behalf of a resource owner. OAuth 2.0 defines four roles: resource owner, resource server, client, and authorization server. It specifies four grant types: authorization code, implicit, resource owner password credentials, and client credentials."
+      },
+      {
+        "pageNumber": 2,
+        "text": "The authorization code grant type is used to obtain both access tokens and refresh tokens and is optimized for confidential clients. The client directs the resource owner to the authorization endpoint, receives an authorization code via redirection, and exchanges that code at the token endpoint using client authentication. Access tokens are typically short-lived bearer credentials, while refresh tokens are used to obtain new access tokens without re-prompting the user."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-5322",
+    "filename": "RFC-5322.json",
+    "title": "RFC 5322: Internet Message Format",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 5322 specifies the syntax for text messages that are sent between computer users within the framework of electronic mail. A message consists of header fields, collectively called the header section, followed optionally by a body. The header section and body are separated by an empty line (a line with nothing preceding the CRLF). Every line in a message MUST be terminated by CRLF (carriage return followed by line feed)."
+      },
+      {
+        "pageNumber": 2,
+        "text": "Each line of characters in an Internet message MUST be no more than 998 characters, and SHOULD be no more than 78 characters, excluding the CRLF. The only required header fields in a valid RFC 5322 message are the origination date field (Date) and the originator address field (From). Header field names are case-insensitive."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-3986",
+    "filename": "RFC-3986.json",
+    "title": "RFC 3986: Uniform Resource Identifier (URI): Generic Syntax",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 3986 defines the generic syntax of a Uniform Resource Identifier (URI). A URI consists of a hierarchical sequence of five components: scheme, authority, path, query, and fragment. The scheme and path are always present, though the path may be empty. The authority component is preceded by a double slash (//) and is terminated by the next slash (/), question mark (?), number sign (#), or the end of the URI."
+      },
+      {
+        "pageNumber": 2,
+        "text": "Percent-encoding is used to represent a data octet in a component when that octet's corresponding character is outside the allowed set or is being used as a delimiter. A percent-encoded octet is encoded as a character triplet consisting of the percent character (%) followed by the two hexadecimal digits representing that octet's numeric value, such as %20 for space."
+      }
+    ]
+  },
+  {
+    "docId": "RFC-2119",
+    "filename": "RFC-2119.json",
+    "title": "RFC 2119: Key Words for Use in RFCs to Indicate Requirement Levels",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "RFC 2119 defines standard requirement-level keywords used in IETF specifications. MUST, REQUIRED, and SHALL mean that the definition is an absolute requirement of the specification. MUST NOT and SHALL NOT mean that the definition is an absolute prohibition of the specification. SHOULD and RECOMMENDED mean that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed."
+      },
+      {
+        "pageNumber": 2,
+        "text": "MAY and OPTIONAL mean that an item is truly optional; one vendor may choose to include the item because a particular marketplace requires it while another vendor may omit the same item. An implementation that does not include a particular option MUST be prepared to interoperate with another implementation that does include the option, though perhaps with reduced functionality."
+      }
+    ]
+  },
+  {
+    "docId": "NIST-800-63B",
+    "filename": "NIST-800-63B.json",
+    "title": "NIST SP 800-63B: Digital Identity Guidelines — Authentication and Lifecycle",
+    "status": "current",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "text": "NIST Special Publication 800-63B provides technical requirements for federal agencies implementing digital identity services, focusing on authentication and authenticator lifecycle management. It defines three Authenticator Assurance Levels: AAL1 (single-factor or multi-factor), AAL2 (high confidence using two distinct authentication factors), and AAL3 (very high confidence using a hardware-based cryptographic authenticator)."
+      },
+      {
+        "pageNumber": 2,
+        "text": "For memorized secrets (passwords), NIST SP 800-63B requires a minimum length of 8 characters for user-chosen passwords and recommends permitting at least 64 characters. Verifiers MUST NOT impose arbitrary composition rules (such as requiring uppercase, lowercase, numbers, and special characters) or periodic password rotation without evidence of compromise. Verifiers MUST compare new passwords against a list of commonly used, expected, or compromised passwords."
+      }
+    ]
+  }
+]

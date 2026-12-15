@@ -24,6 +24,28 @@ chunk, vector score, and assembled prompt.
 </p>
 <p align="center"><sub>30-second RAG workbench demo · <a href="https://rag.livive.net/">Try it live</a> · <a href="https://www.livive.net/p/rag-poc/">Livive project page</a></sub></p>
 
+## 60-second walkthrough
+
+1. **Open the live workbench** at [rag.livive.net](https://rag.livive.net/) — the 21-document Northstar corpus (367 precomputed chunks) loads immediately with zero model downloads.
+2. **Run a benchmark preset** (e.g. a supported question, a near-miss, or an unsupported question) to inspect ranked chunks, cosine scores, and the assembled prompt.
+3. **Compare retrieval modes** (Dense vector, BM25, or Reciprocal Rank Fusion) in the inspector to see how rankings and evidence sufficiency decisions change.
+4. **Load WebGPU generation** explicitly from the model panel (optional) to stream cited answers locally, or stay in retrieval-only mode on any CPU browser.
+
+## Execution model: CPU vs Web Worker vs WebGPU
+
+| Stage | Where it runs | Notes |
+|---|---|---|
+| PDF text extraction (`pdfjs-dist`) & chunking | Main thread / CPU | Runs on uploaded PDFs; precomputed corpus skips this |
+| Query & document embeddings (`all-MiniLM-L6-v2` ONNX) | Web Worker / WASM (CPU) | Cached in browser storage after first load |
+| Vector search (`Float32Array` dot product) & BM25/RRF | Main thread / CPU | Exact O(N) scan; <2 ms at 367 chunks |
+| LLM generation (`@mlc-ai/web-llm`) | WebGPU (GPU) | Optional; falls back to retrieval-only mode if unavailable |
+
+## Limitations & hardware requirements
+
+- **Hardware:** WebGPU generation requires a WebGPU-capable browser (Chrome/Edge 113+) and ~1–2 GB VRAM depending on the selected model. Retrieval-only mode works on any modern browser.
+- **Observed retrieval failures:** At the baseline `similarityThreshold = 0.05`, exact vector search misses `Q-006` and `Q-009` in the Northstar corpus (`0.8` hit rate@5, `0.6667` evidence recall@5) and returns non-empty candidates for all unsupported queries (`0%` retrieval-level abstention across all three corpora).
+- **Datasets & evaluation:** See [docs/retrieval-evaluation.md](docs/retrieval-evaluation.md), [docs/architecture.md](docs/architecture.md), and [fixtures/retrieval/](fixtures/retrieval/) for the 3-corpus offline evaluation (`npm run eval:retrieval`) and latency benchmark (`npm run bench:retrieval`).
+
 ## What it is
 
 - **100% client-side.** PDF parsing, sliding-window chunking, ONNX embeddings,

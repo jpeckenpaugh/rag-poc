@@ -85,6 +85,17 @@ function loadSecondaryChunks(config) {
   };
 }
 
+function loadThirdChunks(config) {
+  const docs = readJson('fixtures/retrieval/third-corpus.json');
+  const runtimeChunks = chunkDocuments(docs, config.chunking);
+  const fixture = readJson('fixtures/retrieval/third-corpus-chunks.json');
+  return {
+    id: 'standards-rfc-nist',
+    documents: docs.length,
+    chunks: attachVectors(runtimeChunks, fixture, 'third-corpus'),
+  };
+}
+
 function loadQueryVectors(config) {
   const fixture = readJson('fixtures/retrieval/query-embeddings.json');
   if (fixture.model !== config.models.embedding) {
@@ -130,6 +141,9 @@ export function evaluateCorpus({ corpus, queries, queryVectors, config }) {
       }
       const retrievedSet = new Set(retrievedIds);
       const retrievedExpected = expected.filter((id) => retrievedSet.has(id));
+      const expectedSet = new Set(expected);
+      const firstRelevantIdx = retrievedIds.findIndex((id) => expectedSet.has(id));
+      const reciprocalRank = firstRelevantIdx >= 0 ? 1 / (firstRelevantIdx + 1) : 0;
       answerableRows.push({
         id: query.id,
         query: query.query,
@@ -138,6 +152,7 @@ export function evaluateCorpus({ corpus, queries, queryVectors, config }) {
         retrievedExpectedIds: retrievedExpected,
         hitAtK: retrievedExpected.length > 0,
         evidenceRecallAtK: retrievedExpected.length / expected.length,
+        reciprocalRank: Number(reciprocalRank.toFixed(4)),
         top1Score,
         top1ChunkId,
         promptHasRelevantContext: prompt.hasRelevantContext,
@@ -167,6 +182,10 @@ export function evaluateCorpus({ corpus, queries, queryVectors, config }) {
     answerableCount === 0
       ? 0
       : answerableRows.reduce((sum, r) => sum + r.evidenceRecallAtK, 0) / answerableCount;
+  const mrr =
+    answerableCount === 0
+      ? 0
+      : answerableRows.reduce((sum, r) => sum + r.reciprocalRank, 0) / answerableCount;
   const totalExpected = answerableRows.reduce((sum, r) => sum + r.expectedEvidenceIds.length, 0);
   const totalRetrievedExpected = answerableRows.reduce(
     (sum, r) => sum + r.retrievedExpectedIds.length,
@@ -184,6 +203,7 @@ export function evaluateCorpus({ corpus, queries, queryVectors, config }) {
       queryHitRateAtK: Number(queryHitRateAtK.toFixed(4)),
       evidenceRecallAtK: Number((totalExpected === 0 ? 0 : totalRetrievedExpected / totalExpected).toFixed(4)),
       meanEvidenceRecallAtK: Number(meanEvidenceRecallAtK.toFixed(4)),
+      mrr: Number(mrr.toFixed(4)),
       totalExpectedEvidenceIds: totalExpected,
       totalRetrievedExpectedEvidenceIds: totalRetrievedExpected,
       perQuery: answerableRows,
@@ -212,13 +232,19 @@ export async function runEvaluation() {
   const config = loadConfig();
   const primary = await loadPrimaryChunks(config);
   const secondary = loadSecondaryChunks(config);
+  const tertiary = loadThirdChunks(config);
   const queryFixture = loadQueryVectors(config);
   const secondQueries = readJson('fixtures/retrieval/second-corpus-queries.json');
+  const thirdQueries = readJson('fixtures/retrieval/third-corpus-queries.json');
 
   // Fixture validity: every expected evidence ID must exist in its corpus.
-  for (const corpus of [primary, secondary]) {
+  const corpusQueries = [
+    [primary, evaluationQueries],
+    [secondary, secondQueries],
+    [tertiary, thirdQueries],
+  ];
+  for (const [corpus, queries] of corpusQueries) {
     const ids = new Set(corpus.chunks.map((c) => c.id));
-    const queries = corpus === primary ? evaluationQueries : secondQueries;
     for (const query of queries) {
       for (const id of query.expectedEvidenceIds ?? []) {
         if (!ids.has(id)) {
@@ -240,6 +266,12 @@ export async function runEvaluation() {
     queryVectors: queryFixture.vectors,
     config,
   });
+  const tertiaryResult = evaluateCorpus({
+    corpus: tertiary,
+    queries: thirdQueries,
+    queryVectors: queryFixture.vectors,
+    config,
+  });
 
   return {
     schemaVersion: 1,
@@ -258,6 +290,7 @@ export async function runEvaluation() {
     datasets: {
       primary: primaryResult,
       secondary: secondaryResult,
+      tertiary: tertiaryResult,
     },
     notes: {
       retrievalAbstention:
@@ -274,14 +307,14 @@ function formatSummary(report) {
   lines.push(
     `model=${report.config.embeddingModel} k=${report.config.topK} threshold=${report.config.similarityThreshold}`
   );
-  for (const key of ['primary', 'secondary']) {
+  for (const key of ['primary', 'secondary', 'tertiary']) {
     const d = report.datasets[key];
     lines.push('');
     lines.push(
       `[${d.id}] docs=${d.documents} chunks=${d.chunks} k=${d.k} threshold=${d.threshold}`
     );
     lines.push(
-      `  answerable (${d.answerable.queryCount}): queryHitRate@${d.k}=${d.answerable.queryHitRateAtK} evidenceRecall@${d.k}=${d.answerable.evidenceRecallAtK} (${d.answerable.totalRetrievedExpectedEvidenceIds}/${d.answerable.totalExpectedEvidenceIds})`
+      `  answerable (${d.answerable.queryCount}): queryHitRate@${d.k}=${d.answerable.queryHitRateAtK} evidenceRecall@${d.k}=${d.answerable.evidenceRecallAtK} (${d.answerable.totalRetrievedExpectedEvidenceIds}/${d.answerable.totalExpectedEvidenceIds}) mrr=${d.answerable.mrr}`
     );
     for (const row of d.answerable.perQuery) {
       lines.push(

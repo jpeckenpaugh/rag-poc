@@ -19,8 +19,14 @@
     "source": "fixtures/retrieval/second-corpus.json",
     "embeddings": "fixtures/retrieval/second-corpus-chunks.json"
   },
+  "thirdCorpus": {
+    "documents": 10,
+    "chunks": 20,
+    "source": "fixtures/retrieval/third-corpus.json",
+    "embeddings": "fixtures/retrieval/third-corpus-chunks.json"
+  },
   "queryEmbeddings": {
     "file": "fixtures/retrieval/query-embeddings.json",
-    "count": 28
+    "count": 70
   }
 }

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "T-Q-001",
+    "title": "Safe vs idempotent HTTP methods",
+    "query": "Which HTTP methods are safe and which are idempotent according to RFC 9110?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-9110-p1-c1"]
+  },
+  {
+    "id": "T-Q-002",
+    "title": "HTTP status code classes",
+    "query": "What do 2xx, 3xx, 4xx, and 5xx HTTP status codes indicate?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-9110-p2-c2"]
+  },
+  {
+    "id": "T-Q-003",
+    "title": "HTTP methods and status codes multi-passage",
+    "query": "Which HTTP methods alter server state and what status codes represent client or server errors?",
+    "type": "answerable",
+    "category": "multi-passage",
+    "expectedEvidenceIds": ["RFC-9110-p1-c1", "RFC-9110-p2-c2"]
+  },
+  {
+    "id": "T-Q-004",
+    "title": "Cache-Control max-age",
+    "query": "When is an HTTP cached response considered stale under Cache-Control max-age=N?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-9111-p1-c1"]
+  },
+  {
+    "id": "T-Q-005",
+    "title": "no-store vs no-cache",
+    "query": "What is the difference between Cache-Control no-store and no-cache?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-9111-p2-c2"]
+  },
+  {
+    "id": "T-Q-006",
+    "title": "Conditional cache revalidation",
+    "query": "How do ETag and If-None-Match revalidate stale HTTP cache entries?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-9111-p2-c2"]
+  },
+  {
+    "id": "T-Q-007",
+    "title": "HTTP caching rules multi-passage",
+    "query": "When may an HTTP cache store a response and how does it revalidate stale entries?",
+    "type": "answerable",
+    "category": "multi-passage",
+    "expectedEvidenceIds": ["RFC-9111-p1-c1", "RFC-9111-p2-c2"]
+  },
+  {
+    "id": "T-Q-008",
+    "title": "JSON primitive and structured types",
+    "query": "What primitive and structured data types can JSON represent?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-8259-p1-c1"]
+  },
+  {
+    "id": "T-Q-009",
+    "title": "JSON encoding and forbidden numbers",
+    "query": "What character encoding must networked JSON use and are NaN or trailing commas allowed?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-8259-p2-c2"]
+  },
+  {
+    "id": "T-Q-010",
+    "title": "TLS 1.3 removed algorithms",
+    "query": "Which legacy cryptographic algorithms were removed in TLS 1.3 (RFC 8446)?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-8446-p1-c1"]
+  },
+  {
+    "id": "T-Q-011",
+    "title": "TLS 1.3 0-RTT replay risk",
+    "query": "Why must servers avoid accepting TLS 1.3 0-RTT early data for non-idempotent operations?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-8446-p2-c2"]
+  },
+  {
+    "id": "T-Q-012",
+    "title": "TLS 1.3 security and latency multi-passage",
+    "query": "What AEAD ciphers does TLS 1.3 permit and how many round trips does a full handshake take?",
+    "type": "answerable",
+    "category": "multi-passage",
+    "expectedEvidenceIds": ["RFC-8446-p1-c1", "RFC-8446-p2-c2"]
+  },
+  {
+    "id": "T-Q-013",
+    "title": "JWT structure and registered claims",
+    "query": "What are the three parts of a JSON Web Token and its registered claim names?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-7519-p1-c1"]
+  },
+  {
+    "id": "T-Q-014",
+    "title": "JWT alg none and exp validation",
+    "query": "How should a recipient handle alg=none and the exp claim when validating a JWT?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-7519-p2-c2"]
+  },
+  {
+    "id": "T-Q-015",
+    "title": "JWT format and validation multi-passage",
+    "query": "How is a JWT encoded and what must a recipient check when validating it?",
+    "type": "answerable",
+    "category": "multi-passage",
+    "expectedEvidenceIds": ["RFC-7519-p1-c1", "RFC-7519-p2-c2"]
+  },
+  {
+    "id": "T-Q-016",
+    "title": "OAuth 2.0 roles and grant types",
+    "query": "What are the four roles and four grant types defined in OAuth 2.0?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-6749-p1-c1"]
+  },
+  {
+    "id": "T-Q-017",
+    "title": "OAuth 2.0 authorization code flow",
+    "query": "How does a confidential client exchange an authorization code for access and refresh tokens?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-6749-p2-c2"]
+  },
+  {
+    "id": "T-Q-018",
+    "title": "RFC 5322 line endings and header separation",
+    "query": "How are header sections separated from the body in an RFC 5322 email message?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-5322-p1-c1"]
+  },
+  {
+    "id": "T-Q-019",
+    "title": "RFC 5322 line length and required headers",
+    "query": "What is the maximum line length and which header fields are required in RFC 5322?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-5322-p2-c2"]
+  },
+  {
+    "id": "T-Q-020",
+    "title": "URI five components",
+    "query": "What are the five hierarchical components of a URI in RFC 3986?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-3986-p1-c1"]
+  },
+  {
+    "id": "T-Q-021",
+    "title": "URI percent-encoding",
+    "query": "When is percent-encoding used in a URI and how is a space encoded?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-3986-p2-c2"]
+  },
+  {
+    "id": "T-Q-022",
+    "title": "RFC 2119 MUST vs SHOULD",
+    "query": "What is the difference between MUST and SHOULD in RFC 2119?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["RFC-2119-p1-c1"]
+  },
+  {
+    "id": "T-Q-023",
+    "title": "RFC 2119 MAY and interoperability",
+    "query": "What does MAY mean in RFC 2119 and what must implementations without an optional feature do?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-2119-p2-c2"]
+  },
+  {
+    "id": "T-Q-024",
+    "title": "NIST 800-63B AAL levels",
+    "query": "What are the three Authenticator Assurance Levels defined in NIST SP 800-63B?",
+    "type": "answerable",
+    "category": "exact-identifier",
+    "expectedEvidenceIds": ["NIST-800-63B-p1-c1"]
+  },
+  {
+    "id": "T-Q-025",
+    "title": "NIST 800-63B password rules",
+    "query": "What minimum password length does NIST SP 800-63B require and what does it say about composition rules?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["NIST-800-63B-p2-c2"]
+  },
+  {
+    "id": "T-Q-026",
+    "title": "NIST 800-63B periodic rotation",
+    "query": "Does NIST SP 800-63B allow periodic password rotation without evidence of compromise?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["NIST-800-63B-p2-c2"]
+  },
+  {
+    "id": "T-Q-027",
+    "title": "OAuth 2.0 and JWT combined",
+    "query": "What are the OAuth 2.0 token types and how are JWT claims structured?",
+    "type": "answerable",
+    "category": "multi-passage",
+    "expectedEvidenceIds": ["RFC-6749-p2-c2", "RFC-7519-p1-c1"]
+  },
+  {
+    "id": "T-Q-028",
+    "title": "URI authority delimiters",
+    "query": "What characters terminate the authority component in a URI?",
+    "type": "answerable",
+    "category": "paraphrase",
+    "expectedEvidenceIds": ["RFC-3986-p1-c1"]
+  },
+  {
+    "id": "T-N-001",
+    "title": "Near miss: QUIC congestion control",
+    "query": "What congestion control algorithm does QUIC use in RFC 9002?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-002",
+    "title": "Near miss: OAuth 2.1 PKCE",
+    "query": "How does PKCE code_verifier prevent authorization code interception in OAuth 2.1?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-003",
+    "title": "Near miss: JSON5 comments",
+    "query": "How are single-line comments written in JSON5?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-004",
+    "title": "Near miss: TLS 1.2 renegotiation",
+    "query": "How does TLS 1.2 secure renegotiation work using the renegotiation_info extension?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-005",
+    "title": "Near miss: DNS over HTTPS",
+    "query": "What media type does DNS over HTTPS (DoH) use in RFC 8484?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-006",
+    "title": "Near miss: SMTP STARTTLS",
+    "query": "How does SMTP upgrade a plaintext connection using STARTTLS?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-007",
+    "title": "Near miss: NIST 800-63A identity proofing",
+    "query": "What are the Identity Assurance Levels IAL1, IAL2, and IAL3 in NIST SP 800-63A?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-008",
+    "title": "Near miss: HTTP/2 HPACK",
+    "query": "How does HTTP/2 HPACK header compression maintain dynamic tables?",
+    "type": "unsupported",
+    "category": "near-miss",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-009",
+    "title": "Out of domain: PostgreSQL vacuum",
+    "query": "How does PostgreSQL autovacuum prevent transaction ID wraparound?",
+    "type": "unsupported",
+    "category": "out-of-domain",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-010",
+    "title": "Out of domain: Kubernetes pod scheduling",
+    "query": "How does the Kubernetes kube-scheduler score nodes during pod placement?",
+    "type": "unsupported",
+    "category": "out-of-domain",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-011",
+    "title": "Out of domain: React reconciliation",
+    "query": "How does React Fiber schedule concurrent rendering updates?",
+    "type": "unsupported",
+    "category": "out-of-domain",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-012",
+    "title": "Out of domain: WebAssembly SIMD",
+    "query": "What 128-bit vector instructions are included in WebAssembly SIMD?",
+    "type": "unsupported",
+    "category": "out-of-domain",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-013",
+    "title": "Out of domain: GraphQL subscriptions",
+    "query": "How do GraphQL subscriptions stream real-time events over WebSockets?",
+    "type": "unsupported",
+    "category": "out-of-domain",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "T-N-014",
+    "title": "Out of domain: BGP route flapping",
+    "query": "How does BGP route flap damping suppress unstable prefixes?",
+    "type": "unsupported",
+    "category": "out-of-domain",
+    "expectedEvidenceIds": []
+  }
+]

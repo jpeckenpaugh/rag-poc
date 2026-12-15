@@ -57,12 +57,19 @@ async function main() {
   const secondDocs = JSON.parse(fs.readFileSync(`${SECONDARY_DIR}/second-corpus.json`, 'utf8'));
   const secondChunks = chunkDocuments(secondDocs, chunkOptions);
 
+  const thirdDocs = JSON.parse(fs.readFileSync(`${SECONDARY_DIR}/third-corpus.json`, 'utf8'));
+  const thirdChunks = chunkDocuments(thirdDocs, chunkOptions);
+
   const secondQueries = JSON.parse(
     fs.readFileSync(`${SECONDARY_DIR}/second-corpus-queries.json`, 'utf8')
+  );
+  const thirdQueries = JSON.parse(
+    fs.readFileSync(`${SECONDARY_DIR}/third-corpus-queries.json`, 'utf8')
   );
   const allQueries = [
     ...evaluationQueries.map((q) => ({ id: q.id, query: q.query })),
     ...secondQueries.map((q) => ({ id: q.id, query: q.query })),
+    ...thirdQueries.map((q) => ({ id: q.id, query: q.query })),
   ];
 
   console.log(`Loading embedding model ${modelId} (local fixture generation only)...`);
@@ -108,6 +115,26 @@ async function main() {
     JSON.stringify(secondRecords)
   );
 
+  console.log(`Embedding ${thirdChunks.length} third-corpus chunks...`);
+  const thirdVectors = await embedTexts(
+    extractor,
+    thirdChunks.map((c) => c.text)
+  );
+  const thirdRecords = thirdChunks.map((chunk, i) => ({
+    id: chunk.id,
+    source: chunk.source,
+    docId: chunk.docId,
+    title: chunk.title,
+    status: chunk.status,
+    page: chunk.page,
+    text: chunk.text,
+    vector: thirdVectors[i],
+  }));
+  fs.writeFileSync(
+    `${SECONDARY_DIR}/third-corpus-chunks.json`,
+    JSON.stringify(thirdRecords)
+  );
+
   console.log(`Embedding ${allQueries.length} fixed evaluation queries...`);
   const queryVectors = await embedTexts(
     extractor,
@@ -147,6 +174,12 @@ async function main() {
           source: `${SECONDARY_DIR}/second-corpus.json`,
           embeddings: `${SECONDARY_DIR}/second-corpus-chunks.json`,
         },
+        thirdCorpus: {
+          documents: thirdDocs.length,
+          chunks: thirdRecords.length,
+          source: `${SECONDARY_DIR}/third-corpus.json`,
+          embeddings: `${SECONDARY_DIR}/third-corpus-chunks.json`,
+        },
         queryEmbeddings: {
           file: `${SECONDARY_DIR}/query-embeddings.json`,
           count: allQueries.length,
@@ -160,6 +193,7 @@ async function main() {
   console.log('Wrote retrieval fixtures:');
   console.log(`- primary chunks: ${primaryRecords.length}`);
   console.log(`- second-corpus chunks: ${secondRecords.length}`);
+  console.log(`- third-corpus chunks: ${thirdRecords.length}`);
   console.log(`- query vectors: ${allQueries.length}`);
 }
 
